@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <title>Teaching Dial</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#18202C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,8 @@
 :root{
   --bg:#F2F4F7; --card:#FFFFFF; --text:#18202C; --muted:#5A6576; --faint:#8A94A4;
   --border:#DCE2EA; --track:#E5EAF1; --holiday:#C2572B; --holiday-tint:#FBE9E0;
-  --research:#3F51C8; --chn:#1E8C63; --on-subject:#FFFFFF;
-  --x1:#B5367F; --x2:#0E7C8B; --x3:#9A6B00; --x4:#5E7D12;
+  --on-subject:#FFFFFF;
+  --x1:#3F51C8; --x2:#1E8C63; --x3:#B5367F; --x4:#0E7C8B; --x5:#9A6B00; --x6:#5E7D12;
   --head:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -26,73 +26,75 @@
   :root{
     --bg:#0F141B; --card:#171E28; --text:#E6EBF2; --muted:#9AA5B6; --faint:#6E7A8C;
     --border:#26303D; --track:#232C38; --holiday:#F0895B; --holiday-tint:#3A241B;
-    --research:#8C9BFF; --chn:#4CC99A; --on-subject:#0F141B;
-    --x1:#F27BC0; --x2:#48C6D6; --x3:#E3B341; --x4:#A7C957;
+    --on-subject:#0F141B;
+    --x1:#8C9BFF; --x2:#4CC99A; --x3:#F27BC0; --x4:#48C6D6; --x5:#E3B341; --x6:#A7C957;
   }
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text)}
-body{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;overflow-x:hidden}
+body{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 48px}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;letter-spacing:-.01em}
-h1{font-size:36px;line-height:1.1;margin-top:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px 56px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;letter-spacing:-.02em}
+h1{font-size:38px;line-height:1.08;margin-top:8px}
 h2{font-size:22px;line-height:1.2}
 h3{font-size:17px;line-height:1.3}
-.subtitle{color:var(--muted);margin:8px 0 0}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
-section{margin-top:24px}
+.subtitle{color:var(--muted);margin:10px 0 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+section{margin-top:28px}
 
 /* Next up */
-.countdown{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:48px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+.countdown{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:48px;line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
 .next-subject{font-weight:600;font-size:18px}
-.next-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;color:var(--muted)}
-.pill{display:inline-block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--text)}
-.divider{border-top:1px dashed var(--border);margin-top:16px;padding-top:12px;color:var(--muted);font-size:14px}
+.next-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:3px 11px;color:var(--text)}
+.divider{border-top:1px dashed var(--border);margin-top:18px;padding-top:14px;color:var(--muted);font-size:14px}
 
 /* Dials */
 .tabs{display:none}
-.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.day-card{min-width:0}
-.day-card.past{opacity:.5}
-.day-card.today{outline:2px solid var(--text);outline-offset:-2px}
+.dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.day-card{min-width:0;padding:24px 22px 20px}
+.day-card.past{opacity:.48}
+.day-card.today{outline:2px solid var(--text);outline-offset:-2px;box-shadow:0 10px 28px rgba(24,32,44,.06)}
 .day-card.holiday{background:var(--holiday-tint)}
-.dial{display:block;width:100%;max-width:280px;margin:12px auto 4px;overflow:visible}
-.dial .track{fill:none;stroke:var(--track);stroke-width:16;stroke-linecap:butt}
-.dial .seg{fill:none;stroke-width:16;stroke-linecap:butt}
-.dial .seg.unconfirmed{stroke-dasharray:6 4;opacity:.55}
-.dial .tick{stroke:var(--faint);stroke-width:1}
-.dial .tick.major{stroke-width:2}
-.dial .lbl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:9.5px;fill:var(--muted)}
-.dial .dayl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.14em;fill:var(--muted)}
-.dial .hrs{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;fill:var(--text)}
-.dial .hrs tspan{font-size:14px;font-weight:400;fill:var(--muted)}
-.dial .leave{font-family:var(--head);font-size:30px;font-weight:700;fill:var(--holiday)}
-.dial .needle{stroke:var(--text);stroke-width:3;stroke-linecap:round}
-.classes{list-style:none;margin:0;padding:0}
-.classes li{display:flex;align-items:center;gap:10px;padding:4px 0}
+.dial{display:block;width:100%;max-width:420px;margin:4px auto 8px;overflow:visible}
+.dial .track{fill:none;stroke:var(--track);stroke-width:22;stroke-linecap:butt}
+.dial .seg{fill:none;stroke-width:22;stroke-linecap:butt}
+.dial .seg.unconfirmed{stroke-dasharray:7 5;opacity:.55}
+.dial .tick{stroke:var(--faint);stroke-width:1.25}
+.dial .tick.major{stroke-width:2.25}
+.dial .lbl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;fill:var(--muted)}
+.dial .dayl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;letter-spacing:.16em;fill:var(--muted)}
+.dial .hrs{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:44px;font-weight:700;fill:var(--text)}
+.dial .hrs tspan{font-size:16px;font-weight:400;fill:var(--muted)}
+.dial .leave{font-family:var(--head);font-size:34px;font-weight:700;fill:var(--holiday)}
+.dial .needle{stroke:var(--text);stroke-width:3.5;stroke-linecap:round}
+.classes{list-style:none;margin:4px 0 0;padding:0}
+.classes li{display:flex;align-items:center;gap:10px;padding:5px 0}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .classes .muted,.muted{color:var(--muted)}
-.classes .none{color:var(--muted)}
+.classes .none{color:var(--muted);padding:8px 0 2px}
 
 /* Hours bar */
-.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:14px;background:var(--track)}
+.bar{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-top:16px;background:var(--track)}
+.bar.empty{align-items:center;padding:0 14px;color:var(--muted);font-size:14px}
 .bar .part{display:flex;align-items:center;padding:0 12px;color:var(--on-subject);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;min-width:0}
-.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .legend li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .legend b{font-weight:600}
 .legend li .mono{margin-left:auto}
 
 /* How to read */
-.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:14px}
-.howto p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:16px}
+.howto p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 
 /* Upload, settings, check screen */
 [hidden]{display:none !important}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{font-family:var(--body);font-weight:600;font-size:15px;line-height:1.2;border-radius:10px;padding:11px 16px;min-height:44px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font-family:var(--body);font-weight:600;font-size:15px;line-height:1.2;border-radius:10px;padding:11px 16px;min-height:44px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
 .btn.primary{background:var(--text);border-color:var(--text);color:var(--card)}
+.btn.primary:hover{opacity:.92}
 .btn.quiet{border-color:transparent;background:transparent;color:var(--muted);padding-left:8px;padding-right:8px}
 .btn:disabled{opacity:.5;cursor:default}
 .status-line{margin:10px 0 0;font-size:14px;color:var(--muted)}
@@ -148,20 +150,25 @@ section{margin-top:24px}
 .xbtn:disabled{opacity:.35;cursor:default}
 .readby{margin:4px 0 0;font-size:14px;color:var(--muted)}
 
-@media (max-width:1024px){
-  .dials{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (prefers-color-scheme: dark){
+  .day-card.today{box-shadow:0 12px 32px rgba(0,0,0,.35)}
+}
+@media (max-width:900px){
+  .dials{grid-template-columns:1fr}
+  .dial{max-width:460px}
 }
 @media (max-width:640px){
-  .wrap{padding:24px 16px 40px}
+  .wrap{padding:24px 16px 44px}
   h1{font-size:30px}
   .countdown{font-size:8.6vw}
-  .tabs{display:flex;gap:6px;margin-bottom:12px}
-  .tabs button{flex:1;min-width:0;font-family:var(--body);font-weight:600;font-size:14px;padding:8px 0;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tabs button{flex:1;min-width:0;font-family:var(--body);font-weight:600;font-size:14px;padding:10px 0;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
   .tabs button.active{background:var(--text);border-color:var(--text);color:var(--card)}
   .dials{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;-webkit-overflow-scrolling:touch}
   .dials::-webkit-scrollbar{display:none}
-  .day-card{flex:0 0 100%;scroll-snap-align:start}
-  .howto{grid-template-columns:1fr;gap:16px}
+  .day-card{flex:0 0 100%;scroll-snap-align:start;padding:22px 18px 18px}
+  .dial{max-width:none}
+  .howto{grid-template-columns:1fr;gap:18px}
   .btnrow .btn,.actions .btn{flex:1 1 auto}
 }
 </style>
@@ -210,7 +217,7 @@ section{margin-top:24px}
         <p class="hint" id="weekState" style="margin-top:0"></p>
       </div>
       <div class="btnrow">
-        <button type="button" class="btn" id="resetBtn">Reset to sample</button>
+        <button type="button" class="btn" id="resetBtn">Reset to empty week</button>
         <button type="button" class="btn quiet" id="closeSettingsBtn">Close</button>
       </div>
     </div>
@@ -269,7 +276,7 @@ section{margin-top:24px}
     <div class="howto">
       <div><h3>A day is a gauge</h3><p>Each dial runs from 8 am at the lower left, over the top at noon, to 5 pm at the lower right. The number in the middle is that day's teaching hours. On today's dial, the dark needle marks the time now.</p></div>
       <div><h3>Read the gaps</h3><p>Grey stretches of the ring are free time. The line under each dial names the longest free window between 8 am and 5 pm.</p></div>
-      <div><h3>Colour means subject</h3><p>Blue is Research and green is CHN-I. A dashed, faded arc is an unconfirmed class on a day marked as holiday or leave.</p></div>
+      <div><h3>Colour means subject</h3><p>Each subject gets its own colour on the arc and in the list below. A dashed, faded arc is an unconfirmed class on a day marked as holiday or leave.</p></div>
     </div>
   </section>
 </main>
@@ -281,30 +288,14 @@ section{margin-top:24px}
    Holiday / leave: add holiday:true to an entry. A day-only entry works too:
      { day:'Wed', date:'2026-10-07', holiday:true }
    Every class on that date is then shown dashed as unconfirmed. Default: none.
-   Subjects with colours: 'Research', 'CHN-I'.
+   Leave empty and use Add timetable, or fill entries by hand.
    ===================================================================== */
-const WEEK_DATA = [
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Mon', date:'2026-10-05', start:'12:00', end:'13:00' },
-  { subject:'CHN-I', className:'III Year B.Sc Nursing (V Sem)', day:'Mon', date:'2026-10-05', start:'14:00', end:'16:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Tue', date:'2026-10-06', start:'08:00', end:'09:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Tue', date:'2026-10-06', start:'12:00', end:'13:00' },
-  { subject:'CHN-I', className:'III Year B.Sc Nursing (V Sem)', day:'Tue', date:'2026-10-06', start:'14:00', end:'16:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Wed', date:'2026-10-07', start:'08:00', end:'09:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Wed', date:'2026-10-07', start:'12:00', end:'13:00' },
-  { subject:'CHN-I', className:'III Year B.Sc Nursing (V Sem)', day:'Wed', date:'2026-10-07', start:'14:00', end:'16:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Thu', date:'2026-10-08', start:'08:00', end:'09:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Thu', date:'2026-10-08', start:'12:00', end:'13:00' },
-  { subject:'CHN-I', className:'III Year B.Sc Nursing (V Sem)', day:'Thu', date:'2026-10-08', start:'14:00', end:'16:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Fri', date:'2026-10-09', start:'12:00', end:'13:00' },
-  { subject:'CHN-I', className:'III Year B.Sc Nursing (V Sem)', day:'Fri', date:'2026-10-09', start:'14:00', end:'16:00' },
-  { subject:'Research', className:'VII Sem B.Sc Nursing', day:'Sat', date:'2026-10-10', start:'12:00', end:'13:00' }
-  // Saturday 10 Oct: no CHN-I
-];
+const WEEK_DATA = [];
 
-const SUBJECT_COLOUR = { 'Research':'var(--research)', 'CHN-I':'var(--chn)' };
+const SUBJECT_COLOUR = {};
 const TZ = 'Asia/Kolkata';
 const DAY_START = 8*60, DAY_END = 17*60;
-const CX = 100, CY = 100, R = 72;
+const CX = 100, CY = 102, R = 78;
 const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -383,26 +374,26 @@ function arcPath(a1, a2, r){
 }
 function needleCoords(mins){
   const a = angleOf(Math.min(Math.max(mins, DAY_START), DAY_END));
-  const [x1,y1] = pt(a, 58), [x2,y2] = pt(a, 86);
+  const [x1,y1] = pt(a, 52), [x2,y2] = pt(a, 94);
   return {x1:f(x1), y1:f(y1), x2:f(x2), y2:f(y2), a};
 }
 function dialSVG(day, isToday, nowMins){
-  let s = `<svg class="dial" viewBox="0 0 200 180" role="img" aria-label="${day.dow} ${day.num}: ${day.holiday ? 'leave' : hrs(day.classes.reduce((t,c)=>t+c.e-c.s,0))+' hours teaching'}">`;
+  let s = `<svg class="dial" viewBox="0 0 200 196" role="img" aria-label="${day.dow} ${day.num}: ${day.holiday ? 'leave' : hrs(day.classes.reduce((t,c)=>t+c.e-c.s,0))+' hours teaching'}">`;
   s += `<path class="track" d="${arcPath(-135, 135, R)}"/>`;
   for (let h = 8; h <= 17; h++){
-    const a = angleOf(h*60), [x1,y1] = pt(a,83), [x2,y2] = pt(a,88);
+    const a = angleOf(h*60), [x1,y1] = pt(a,90), [x2,y2] = pt(a,96);
     s += `<line class="tick${[8,12,17].includes(h) ? ' major' : ''}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;
   }
-  [['8a',8],['12',12],['5p',17]].forEach(([t,h]) => { const [x,y] = pt(angleOf(h*60), 98);
+  [['8a',8],['12',12],['5p',17]].forEach(([t,h]) => { const [x,y] = pt(angleOf(h*60), 108);
     s += `<text class="lbl" x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central">${t}</text>`; });
   day.classes.forEach(c => {
     const a = Math.max(c.s, DAY_START), b = Math.min(c.e, DAY_END); if (b <= a) return;
     const un = c.unconfirmed;
     s += `<path class="seg${un ? ' unconfirmed' : ''}" style="stroke:${colourOf(c.subject)}" d="${arcPath(angleOf(a), angleOf(b), R)}"><title>${esc(c.subject)} ${range(c.s,c.e)}${un ? ' (unconfirmed)' : ''}</title></path>`;
   });
-  s += `<text class="dayl" x="${CX}" y="84" text-anchor="middle">${day.dow.toUpperCase()} ${day.num}</text>`;
-  if (day.holiday) s += `<text class="leave" x="${CX}" y="118" text-anchor="middle">Leave</text>`;
-  else s += `<text class="hrs" x="${CX}" y="122" text-anchor="middle">${hrs(day.classes.reduce((t,c)=>t+c.e-c.s,0))}<tspan dx="3">h</tspan></text>`;
+  s += `<text class="dayl" x="${CX}" y="86" text-anchor="middle">${day.dow.toUpperCase()} ${day.num}</text>`;
+  if (day.holiday) s += `<text class="leave" x="${CX}" y="126" text-anchor="middle">Leave</text>`;
+  else s += `<text class="hrs" x="${CX}" y="130" text-anchor="middle">${hrs(day.classes.reduce((t,c)=>t+c.e-c.s,0))}<tspan dx="3">h</tspan></text>`;
   if (isToday){ const n = needleCoords(nowMins); s += `<line class="needle" id="needle" x1="${n.x1}" y1="${n.y1}" x2="${n.x2}" y2="${n.y2}"/>`; }
   return s + '</svg>';
 }
@@ -435,14 +426,23 @@ function renderStatic(){
   // hours bar
   const counted = WEEK.classes.filter(c => !c.unconfirmed);
   const total = counted.reduce((t,c) => t + c.e - c.s, 0);
-  document.getElementById('hoursTitle').innerHTML = `Where the <span class="mono">${hrs(total)}</span> hours go`;
-  const bySubj = {}, byRow = {};
-  counted.forEach(c => { bySubj[c.subject] = (bySubj[c.subject]||0) + c.e - c.s;
-    const k = c.subject + '|' + c.className; byRow[k] = (byRow[k]||0) + c.e - c.s; });
-  document.getElementById('bar').innerHTML = Object.entries(bySubj).map(([s,m]) =>
-    `<div class="part" style="flex:${m} 1 0;background:${colourOf(s)}" title="${esc(s)} ${hrs(m)} h">${esc(s)}</div>`).join('');
-  document.getElementById('legend').innerHTML = Object.entries(byRow).map(([k,m]) => { const [s,cl] = k.split('|');
-    return `<li><span class="dot" style="background:${colourOf(s)}"></span><b>${esc(s)}</b><span class="muted">${esc(cl)}</span><span class="mono">${hrs(m)} h · ${Math.round(m/total*100)}%</span></li>`; }).join('');
+  const barEl = document.getElementById('bar');
+  if (!total){
+    document.getElementById('hoursTitle').textContent = 'No teaching hours yet';
+    barEl.classList.add('empty');
+    barEl.innerHTML = 'Add a timetable to see where the hours go.';
+    document.getElementById('legend').innerHTML = '';
+  } else {
+    document.getElementById('hoursTitle').innerHTML = `Where the <span class="mono">${hrs(total)}</span> hours go`;
+    barEl.classList.remove('empty');
+    const bySubj = {}, byRow = {};
+    counted.forEach(c => { bySubj[c.subject] = (bySubj[c.subject]||0) + c.e - c.s;
+      const k = c.subject + '|' + c.className; byRow[k] = (byRow[k]||0) + c.e - c.s; });
+    barEl.innerHTML = Object.entries(bySubj).map(([s,m]) =>
+      `<div class="part" style="flex:${m} 1 0;background:${colourOf(s)}" title="${esc(s)} ${hrs(m)} h">${esc(s)}</div>`).join('');
+    document.getElementById('legend').innerHTML = Object.entries(byRow).map(([k,m]) => { const [s,cl] = k.split('|');
+      return `<li><span class="dot" style="background:${colourOf(s)}"></span><b>${esc(s)}</b><span class="muted">${esc(cl)}</span><span class="mono">${hrs(m)} h · ${Math.round(m/total*100)}%</span></li>`; }).join('');
+  }
 
   renderedDate = now.date;
   const ti = WEEK.days.findIndex(d => d.date === now.date);
@@ -517,7 +517,7 @@ const PROVIDERS = {
             get:'Get a key at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a>. Paid: Anthropic bills each photo read.' }
 };
 const DEFAULT_ORDER = ['gemini', 'openai', 'claude'];
-const EXTRA_COLOURS = ['var(--x1)','var(--x2)','var(--x3)','var(--x4)'];
+const EXTRA_COLOURS = ['var(--x1)','var(--x2)','var(--x3)','var(--x4)','var(--x5)','var(--x6)'];
 const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
 const lsSet = (k,v) => { try { localStorage.setItem(k,v); return true; } catch(e){ return false; } };
 const lsDel = k => { try { localStorage.removeItem(k); } catch(e){} };
@@ -577,9 +577,9 @@ function renderKeys(){
   renderOrder();
 }
 function renderDataState(){
-  const st = SAVED ? `Showing your saved week${SAVED.savedAt ? ', updated ' + new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'numeric',month:'short'}).format(new Date(SAVED.savedAt)) : ''}.` : 'Showing the sample week.';
+  const st = SAVED ? `Showing your saved week${SAVED.savedAt ? ', updated ' + new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'numeric',month:'short'}).format(new Date(SAVED.savedAt)) : ''}.` : 'No timetable yet — add one from a photo.';
   $id('dataStatus').textContent = st;
-  $id('weekState').textContent = SAVED ? st + ' Reset to go back to the sample week.' : st;
+  $id('weekState').textContent = SAVED ? st + ' Reset clears it back to an empty week.' : st;
   $id('resetBtn').disabled = !SAVED;
   renderKeys();
   const me = myNames(); $id('nameInput').value = me.full; $id('aliasInput').value = me.aliases.join(', ');

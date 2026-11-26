@@ -1,6 +1,6 @@
 # Teaching Dial
 
-Your teaching week as six dials, Monday to Saturday, with a live "Next up" countdown in India time. It is one HTML page with no server and no sign-in.
+Your teaching week as six big dials, Monday to Saturday, with a live "Next up" countdown in India time. It is one HTML page with no server and no sign-in. Starts empty — add a timetable from photos.
 
 Open it: https://paulebe525.github.io/teaching-dial/
 
@@ -38,5 +38,5 @@ Settings has a **Reading order** list (default: Gemini, then OpenAI, then Claude
 
 ## Editing
 
-- The sample week is the `WEEK_DATA` array in `index.html`.
+- Hand-edit the week in the `WEEK_DATA` array in `index.html`, or leave it empty and use **Add timetable**.
 - Model names are in `CONFIG` in `index.html`: `geminiModel` (`gemini-3.8-flash`), `openaiModel` (`gpt-6.1-terra`, Responses API), `claudeModel` (`claude-sonnet-5-5`, Messages API).
